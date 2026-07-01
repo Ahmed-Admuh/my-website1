@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile | Car Wash Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .profile-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 1.75rem; }
+    .profile-avatar {
+      width: 92px; height: 92px; border-radius: 50%;
+      background: var(--ink); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700;
+      box-shadow: 0 0 0 3px var(--teal);
+      margin-bottom: 1rem;
+    }
+    .profile-name { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--ink); }
+    .profile-email { color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.9rem; }
+    .profile-stats { display: flex; justify-content: center; gap: 2.5rem; width: 100%; margin-bottom: 1.5rem; }
+    .stat-item { text-align: center; }
+    .stat-value { font-size: 1.4rem; font-weight: 700; color: var(--ink); font-family: 'Space Grotesk', sans-serif; }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .profile-actions { display: flex; gap: 0.75rem; width: 100%; max-width: 360px; }
+    .profile-actions .btn { flex: 1; }
+
+    .profile-section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-soft);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+    .profile-section h3 { margin-bottom: 1rem; color: var(--ink); font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; }
+    .profile-section h3 i { color: var(--teal); }
+
+    .booking-history, .payment-methods, .vehicle-list { list-style: none; }
+
+    .booking-item { padding: 1rem 0; border-bottom: 1px solid var(--border-soft); }
+    .booking-item:last-child { border-bottom: none; }
+    .booking-item-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.4rem; }
+    .booking-info h4 { margin-bottom: 0.3rem; font-size: 0.95rem; color: var(--text); font-weight: 600; }
+    .booking-meta { font-size: 0.82rem; color: var(--text-muted); display: flex; gap: 1rem; flex-wrap: wrap; }
+    .booking-price { font-weight: 700; color: var(--teal-dark); white-space: nowrap; }
+    .booking-status {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem;
+      border-radius: 999px; text-transform: capitalize; margin-top: 0.5rem;
+    }
+    .booking-status.confirmed { background: var(--success-tint); color: var(--success); }
+    .booking-status.cancelled { background: var(--danger-tint); color: var(--danger); }
+    .booking-status.completed { background: var(--teal-tint); color: var(--teal-dark); }
+    .booking-cancel-btn {
+      background: none; border: none; color: var(--text-faint); font-size: 0.78rem;
+      cursor: pointer; margin-left: 0.6rem; text-decoration: underline;
+    }
+    .booking-cancel-btn:hover { color: var(--danger); }
+
+    .payment-method { padding: 1rem 0; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; gap: 1rem; }
+    .payment-method:last-child { border-bottom: none; }
+    .payment-icon, .vehicle-icon { font-size: 1.5rem; color: var(--ink); width: 32px; text-align: center; }
+    .payment-info h4, .vehicle-info h4 { margin-bottom: 0.25rem; font-size: 0.92rem; font-weight: 600; color: var(--text); }
+    .payment-meta, .vehicle-meta { font-size: 0.82rem; color: var(--text-muted); }
+    .default-badge {
+      background: var(--teal-tint); color: var(--teal-dark);
+      padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+      margin-left: auto; text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .vehicle-item { padding: 0.9rem 0; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; gap: 1rem; }
+    .vehicle-item:last-child { border-bottom: none; }
+
+    @media (max-width: 480px) {
+      .profile-actions { flex-direction: column; }
+      .profile-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body class="has-bottom-nav">
+
+<header class="appbar">
+  <button class="appbar-btn" onclick="window.history.back()" aria-label="Back"><i class="fas fa-arrow-left"></i></button>
+  <div class="appbar-title">My Profile</div>
+</header>
+
+<div class="section" id="pageContent">
+  <div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading your profile…</p></div>
+</div>
+
+<footer class="site-footer">
+  <div>Payment Methods Accepted</div>
+  <div class="payment-icons">
+    <i class="fab fa-cc-visa"></i>
+    <i class="fab fa-cc-mastercard"></i>
+    <i class="fas fa-credit-card"></i>
+    <i class="fab fa-apple-pay"></i>
+  </div>
+  <p>&copy; 2025 Car Wash Finder. All rights reserved.</p>
+</footer>
+
+<div class="bottom-nav">
+  <a href="index.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+  <a href="book.html" class="nav-item"><i class="fas fa-search"></i><span>Search</span></a>
+  <a href="#" class="nav-item"><i class="fas fa-bookmark"></i><span>Saved</span></a>
+  <a href="profile.html" class="nav-item active"><i class="fas fa-user"></i><span>Profile</span></a>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/auth.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (!Auth.requireAuth()) return;
+    await loadProfile();
+  });
+
+  async function loadProfile() {
+    let me, bookings, vehicles, paymentMethods;
+    try {
+      [me, bookings, vehicles, paymentMethods] = await Promise.all([
+        apiFetch('/auth/me'),
+        apiFetch('/bookings'),
+        apiFetch('/vehicles'),
+        apiFetch('/payment-methods')
+      ]);
+    } catch (err) {
+      document.getElementById('pageContent').innerHTML = `
+        <div class="empty-state">
+          <i class="fas fa-triangle-exclamation"></i>
+          <p>${err.message}</p>
+        </div>`;
+      return;
+    }
+    renderProfile(me, bookings, vehicles, paymentMethods);
+  }
+
+  function renderProfile(me, bookings, vehicles, paymentMethods) {
+    const user = me.user;
+    const stats = me.stats;
+
+    document.getElementById('pageContent').innerHTML = `
+      <div class="profile-header">
+        <div class="profile-avatar">${Auth.initials(user.name)}</div>
+        <h2 class="profile-name">${user.name}</h2>
+        <p class="profile-email">${user.email}</p>
+        <div class="profile-stats">
+          <div class="stat-item"><div class="stat-value">${stats.bookings}</div><div class="stat-label">Bookings</div></div>
+          <div class="stat-item"><div class="stat-value">${stats.vehicles}</div><div class="stat-label">Vehicles</div></div>
+          <div class="stat-item"><div class="stat-value">${stats.payments}</div><div class="stat-label">Payments</div></div>
+        </div>
+        <div class="profile-actions">
+          <button class="btn btn-outline" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Log Out</button>
+        </div>
+      </div>
+
+      <div class="profile-section" id="history">
+        <h3><i class="fas fa-history"></i> Booking History</h3>
+        <ul class="booking-history" id="bookingList"></ul>
+      </div>
+
+      <div class="profile-section">
+        <h3><i class="fas fa-credit-card"></i> Payment Methods</h3>
+        <ul class="payment-methods" id="paymentList"></ul>
+        <button class="btn btn-outline btn-block" id="addPaymentBtn" style="margin-top: 1rem;">
+          <i class="fas fa-plus-circle"></i> Add Payment Method
+        </button>
+      </div>
+
+      <div class="profile-section">
+        <h3><i class="fas fa-car"></i> My Vehicles</h3>
+        <ul class="vehicle-list" id="vehicleList"></ul>
+        <button class="btn btn-outline btn-block" id="addVehicleBtn" style="margin-top: 1rem;">
+          <i class="fas fa-plus-circle"></i> Add Vehicle
+        </button>
+      </div>
+    `;
+
+    renderBookings(bookings);
+    renderPaymentMethods(paymentMethods);
+    renderVehicles(vehicles);
+
+    document.getElementById('logoutBtn').addEventListener('click', () => Auth.logout());
+    document.getElementById('addPaymentBtn').addEventListener('click', addApplePay);
+    document.getElementById('addVehicleBtn').addEventListener('click', () => {
+      window.location.href = 'booking-details.html';
+    });
+
+    if (window.location.hash === '#history') {
+      document.getElementById('history').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function renderBookings(bookings) {
+    const list = document.getElementById('bookingList');
+    if (bookings.length === 0) {
+      list.innerHTML = `<div class="empty-state"><i class="fas fa-receipt"></i><p>No bookings yet — go book your first wash!</p></div>`;
+      return;
+    }
+
+    list.innerHTML = bookings.map(b => {
+      const date = new Date(b.booking_date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+      const washTypeLabel = b.wash_type === 'full' ? 'Exterior + Interior' : 'Exterior Only';
+      const cancelable = b.status === 'confirmed';
+      return `
+        <li class="booking-item" data-booking-id="${b.id}">
+          <div class="booking-item-top">
+            <div class="booking-info">
+              <h4>${b.car_wash_name}</h4>
+              <div class="booking-meta">
+                <span><i class="fas fa-calendar-alt"></i> ${date}</span>
+                <span><i class="fas fa-clock"></i> ${b.booking_time}</span>
+                <span><i class="fas fa-soap"></i> ${washTypeLabel}</span>
+                ${b.address ? `<span><i class="fas fa-location-dot"></i> ${b.address}</span>` : ''}
+              </div>
+            </div>
+            <div class="booking-price">$${parseFloat(b.total_price).toFixed(2)}</div>
+          </div>
+          <span class="booking-status ${b.status}">${b.status}</span>
+          ${cancelable ? `<button class="booking-cancel-btn" data-cancel-id="${b.id}">Cancel booking</button>` : ''}
+        </li>`;
+    }).join('');
+
+    list.querySelectorAll('.booking-cancel-btn').forEach(btn => {
+      btn.addEventListener('click', async function() {
+        const id = this.dataset.cancelId;
+        if (!confirm('Cancel this booking?')) return;
+        try {
+          await apiFetch(`/bookings/${id}/cancel`, { method: 'PATCH' });
+          showToast('Booking cancelled.');
+          await loadProfile();
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+    });
+  }
+
+  function renderPaymentMethods(methods) {
+    const list = document.getElementById('paymentList');
+    const iconMap = { visa: 'fab fa-cc-visa', mastercard: 'fab fa-cc-mastercard', amex: 'fab fa-cc-amex', discover: 'fab fa-cc-discover', 'apple-pay': 'fab fa-apple-pay' };
+
+    if (methods.length === 0) {
+      list.innerHTML = `<div class="text-muted" style="font-size: 0.85rem;">No payment methods saved yet.</div>`;
+      return;
+    }
+
+    list.innerHTML = methods.map(m => `
+      <li class="payment-method">
+        <i class="${iconMap[m.type] || 'fas fa-credit-card'} payment-icon"></i>
+        <div class="payment-info">
+          <h4>${m.label || m.type}</h4>
+          ${m.last4 ? `<p class="payment-meta">•••• ${m.last4}</p>` : ''}
+        </div>
+        ${m.is_default ? '<span class="default-badge">Default</span>' : ''}
+      </li>`).join('');
+  }
+
+  function renderVehicles(vehicles) {
+    const list = document.getElementById('vehicleList');
+    const iconMap = { sedan: 'fa-car-side', suv: 'fa-truck-monster', truck: 'fa-truck-pickup', van: 'fa-shuttle-van', motorcycle: 'fa-motorcycle' };
+
+    if (vehicles.length === 0) {
+      list.innerHTML = `<div class="text-muted" style="font-size: 0.85rem;">No vehicles saved yet.</div>`;
+      return;
+    }
+
+    list.innerHTML = vehicles.map(v => `
+      <li class="vehicle-item">
+        <i class="fas ${iconMap[v.vehicle_type] || 'fa-car'} vehicle-icon"></i>
+        <div class="vehicle-info">
+          <h4>${v.nickname || `${v.make || ''} ${v.model || ''}`.trim() || 'My Vehicle'}</h4>
+          <p class="vehicle-meta">${v.plate ? v.plate + ' • ' : ''}${v.vehicle_type.charAt(0).toUpperCase() + v.vehicle_type.slice(1)}</p>
+        </div>
+      </li>`).join('');
+  }
+
+  async function addApplePay() {
+    try {
+      await apiFetch('/payment-methods', {
+        method: 'POST',
+        body: JSON.stringify({ type: 'apple-pay', label: 'Apple Pay' })
+      });
+      showToast('Apple Pay added.');
+      await loadProfile();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  }
+</script>
+
+</body>
+</html>
